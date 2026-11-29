@@ -28,50 +28,59 @@
               </button>
             </div>
 
-            <div class="mt-4">
-              <h4>Sua nota</h4>
-              <p id="notaExibida"></p>
+           <div class="mt-4">
+  <h4>Sua nota</h4>
+  <p id="notaExibida"></p>
 
-              ⭐⭐⭐⭐⭐
-            </div>
-            <select id="notaUsuario" class="form-select">
-              <option value="0">0</option>
-              <option value="1">1</option>
-              <option value="2">2</option>
-              <option value="3">3</option>
-              <option value="4">4</option>
-              <option value="5">5</option>
-            </select>
-            <button id="btnSalvarNota" class="btn btn-primary">
-              Salvar Nota
-            </button>
+  <span id="estrelasNota" class="fs-1 text-warning">☆☆☆☆☆</span>
+</div>
+
+<select id="notaUsuario" class="form-select">
+  <option value="" disabled selected>Selecione uma nota</option>
+  <option value="1">1</option>
+  <option value="2">2</option>
+  <option value="3">3</option>
+  <option value="4">4</option>
+  <option value="5">5</option>
+</select>
 
 <br>
 
-            <!--continuar os comentarios-->
-            <h4 class="mt-4">comente sobre o filme</h4>
+<h4 class="mt-4">Seu comentário</h4>
 
-            <div class="input-group">
-              <input
-                id="campoBusca"
-                type="text"
-                class="form-control"
-                placeholder="Buscar Filmes"
-              />
+<textarea
+  id="reviewUsuario"
+  class="form-control"
+  rows="4"
+  placeholder="Escreva seu comentário (opcional)"
+></textarea>
 
-              <button
-                class="btn btn-success"
-                type="submit"
-                id="btnBusca"
-                onclick="carregarFilmes()"
-              >
-                <i class="bi bi-search"></i>
-              </button>
-            </div>            
-          </div>
-          <!-- não terminado -->
-          
+<button id="btnSalvarNota" class="btn btn-primary">
+  Salvar Avaliação
+</button>
 
+<button id="btnExcluirAvaliacao" class="btn btn-danger" hidden>
+  Excluir Avaliação
+</button>
+</div>
+
+<hr />
+
+<section id="avaliacoesPublicas" class="mt-4">
+  <h3>Avaliações da comunidade</h3>
+
+  <div id="resumoAvaliacoes">
+    <h4 id="mediaAvaliacoes">Sem avaliações</h4>
+    <p id="estrelasMedia"></p>
+    <p id="qtdAvaliacoes">0 avaliações</p>
+  </div>
+
+  <hr />
+
+  <h4>Comentários dos usuários</h4>
+
+  <div id="listaAvaliacoes"></div>
+</section>
         </div>
       </div>
     </div>
@@ -88,4 +97,4 @@
 
 <%- include('partes/footer')%>
 <script src="/js/mediaFilme.js"></script>
-"></script>
+

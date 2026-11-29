@@ -24,6 +24,7 @@ document.getElementById("editarEmail").value = usuario.email;
   }
 
   carregarCurtidos();
+  carregarWatchlist();
 }
 
 function criarCartao(midia) {
@@ -78,6 +79,18 @@ async function carregarCurtidos() {
   document.getElementById("qtdCurtidos").textContent = lista.length;
 
   const section = document.getElementById("listaCurtidos");
+  for (let i = 0; i < lista.length; i++) {
+    section.appendChild(criarCartao(lista[i]));
+  }
+}
+
+async function carregarWatchlist() {
+  const resposta = await fetch("/api/watchlist");
+  const lista = await resposta.json();
+
+  document.getElementById("qtdWatchlist").textContent = lista.length;
+
+  const section = document.getElementById("listaWatchlist");
   for (let i = 0; i < lista.length; i++) {
     section.appendChild(criarCartao(lista[i]));
   }

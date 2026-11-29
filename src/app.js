@@ -37,6 +37,8 @@ app.use((req, res, next) => {
  const usuarioRoutes = require('./routes/usuarioRoute');
  const midiaRoutes = require('./routes/midiaRoute')
  const curtidosRoutes = require('./routes/curtidosRoute')
+ const watchlistRoutes = require('./routes/watchlistRoutes');
+ const avaliacoesRoutes = require('./routes/avaliacoesRoutes');
  app.use(session({
    secret: 'soulgeek-segredo',
    resave: false,
@@ -46,5 +48,7 @@ app.use((req, res, next) => {
  app.use('/usuarios', usuarioRoutes);
  app.use('/api/midias', midiaRoutes);
  app.use('/api/curtidos', curtidosRoutes);
+ app.use('/api/watchlist', watchlistRoutes);
+ app.use('/api/avaliacoes', avaliacoesRoutes);
 
  module.exports = app;

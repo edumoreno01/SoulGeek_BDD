@@ -24,7 +24,7 @@ notaUsuario.addEventListener("change", () => {
 
 async function buscarFilme() {
   const resposta = await fetch(
-    `https://www.omdbapi.com/?i=${FilmeSelecionado}&apikey=11b03a97`,
+    `https://www.omdbapi.com/?i=${FilmeSelecionado}&apikey=8e5cb150`,
   );
   const filme = await resposta.json();
   filmeAtual = filme;

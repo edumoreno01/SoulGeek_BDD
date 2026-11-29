@@ -7,14 +7,14 @@ async function carregarPerfil() {
     return;
   }
   const sessao = await respostaSessao.json();
-idUsuario = sessao.id;
+  idUsuario = sessao.id;
   const respostaUsuario = await fetch("/usuarios/" + sessao.id);
   const usuario = await respostaUsuario.json();
 
   document.getElementById("nomeUsuario").textContent = usuario.nome;
   document.getElementById("emailUsuario").textContent = usuario.email;
   document.getElementById("editarNome").value = usuario.nome;
-document.getElementById("editarEmail").value = usuario.email;
+  document.getElementById("editarEmail").value = usuario.email;
 
   perfilDeslogado.style.display = "none";
   perfilLogado.style.display = "block";
@@ -43,18 +43,18 @@ function criarCartao(midia) {
   cartao.className = "col-6 col-md-4 col-lg-2";
 
   const a = document.createElement("a");
-  if(midia.origem_api === "local"){
+  if (midia.origem_api === "local") {
     link = link + "?id=" + midia.id;
   }
   a.href = link;
   a.className = "media-card";
   a.addEventListener("click", () => {
-  if (midia.tipo === "filme") {
-    localStorage.setItem("FilmeSelecionado", midia.id_externo);
-  } else {
-    localStorage.setItem("serieSelecionada", midia.id_externo);
-  }
-});
+    if (midia.tipo === "filme") {
+      localStorage.setItem("FilmeSelecionado", midia.id_externo);
+    } else {
+      localStorage.setItem("serieSelecionada", midia.id_externo);
+    }
+  });
 
   const imagem = document.createElement("img");
   imagem.className = "img-fluid";
@@ -178,7 +178,6 @@ async function carregarMidiasLocais() {
 
     const linha = document.createElement("div");
     linha.className = "d-flex align-items-center gap-2 mb-2";
-
     const texto = document.createElement("span");
     let ano = "sem ano";
     if (midia.ano) {
@@ -250,17 +249,17 @@ async function carregarAvaliados() {
   const section = document.getElementById("listaAvaliados");
 
   let soma = 0;
-  let media = 1;
+  let media = 0;
   for (let i = 0; i < lista.length; i++) {
     section.appendChild(criarCartao(lista[i]));
     soma = soma + lista[i].nota;
   }
 
   if (lista.length === 0) {
-    document.getElementById("qtdNotas").textContent = media;
+    document.getElementById("qtdNotas").textContent = 0;
   } else {
-     media = soma / lista.length;
-    document.getElementById("qtdNotas").textContent = media
+    media = soma / lista.length;
+    document.getElementById("qtdNotas").textContent = media;
   }
 }
 

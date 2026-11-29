@@ -19,7 +19,7 @@ async function carregarFilmes() {
     p.className = "fs-3 fw-bold text-center mt-5 text-secondary";
     section.appendChild(p);
     const resposta = await fetch(
-      `http://www.omdbapi.com/?s=${nomeFilme}&apikey=8e5cb150`,
+      `https://www.omdbapi.com/?s=${nomeFilme}&apikey=8e5cb150`,
     );
     filmes = await resposta.json();
     mostrarNaTela(filmes.Search);

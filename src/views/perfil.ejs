@@ -6,7 +6,7 @@
 
     <p>Entre em uma conta para acessar perfil.</p>
 
-    <button class="btn btn-success btn-lg" data-bs-toggle="modal" data-bs-target="#Login">
+    <button class="btn" data-bs-toggle="modal" data-bs-target="#Login">
       Entrar
     </button>
   </div>
@@ -18,10 +18,10 @@
         <h1 id="nomeUsuario" class="mb-0"></h1>
         <p id="emailUsuario" class="text-secondary mb-0"></p>
       </div>
-      <button class="btn btn-primary ms-3" data-bs-toggle="modal" data-bs-target="#editarPerfilModal">
+      <button class="btn" data-bs-toggle="modal" data-bs-target="#editarPerfilModal">
         Editar Perfil
       </button>
-      <button class="btn btn-danger ms-2" id="btnExcluirConta">Excluir conta</button>
+      <button class="btn btn-danger border-0" id="btnExcluirConta">Excluir conta</button>
     </div>
 
     <div class="row text-center">
@@ -66,7 +66,7 @@
           <textarea id="adminSinopse" class="form-control" rows="3" placeholder="Sinopse"></textarea>
         </div>
         <div class="col-12">
-          <button id="btnCadastrarMidia" class="btn btn-success">Cadastrar</button>
+          <button id="btnCadastrarMidia" class="btn">Cadastrar</button>
         </div>
       </div>
       <h5 class="mt-4">Mídias cadastradas</h5>
@@ -90,6 +90,7 @@
 
     <div id="listaAvaliados" class="row"></div>
   </div>
+
   <nav class="navbar">
     <div class="modal fade" id="editarPerfilModal" tabindex="-1">
       <div class="modal-dialog">
@@ -101,9 +102,6 @@
             </h5>
             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
           </div>
-          
-          
-          
           <div class="modal-body">
             <div class="mb-3">
               <label class="form-label">Nome</label>

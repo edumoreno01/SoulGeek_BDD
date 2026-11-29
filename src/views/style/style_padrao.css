@@ -77,6 +77,51 @@ body{
     color: var(--cor-destaque);
 }
 
+/*Modal*/
+.modal-content{
+    border-radius:20px;
+    background-color: var(--nav-bg);
+    color: var(--text);
+}
+
+.modal-header{
+    background:var(--cor-destaque);
+    color:var(--modal-text);
+}
+
+.modal-header .btn-close{
+    filter: invert(1);
+}
+
+.modal-footer{
+    border:none;
+}
+
+.modal-link{
+    color:var(--cor-destaque);
+    font-weight:600;
+    text-decoration:none;
+}
+
+.modal-link:hover{
+    text-decoration:underline;
+}
+
+.modal-link a{
+    color: var(--cor-destaque);
+    font-weight: 600;
+}
+
+/* Inputs dos modais */
+.form-control {
+    background-color: var(--input-bg);
+    color: var(--text);
+    border-color: var(--input-border);
+}
+
+.form-control::placeholder {
+    color: #aaa;
+}
 
 /*ClaroEscuro*/
 
@@ -151,7 +196,11 @@ body{
   box-shadow:var(--card-shadow);
   color: var(--text);
 }
-
+.navbar .form-control {
+    background-color: var(--input-bg);
+    color: var(--text);
+    border-color: var(--input-border);
+}
 a {
   color: var(--text);
   text-decoration: none;

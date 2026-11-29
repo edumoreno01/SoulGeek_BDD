@@ -1,8 +1,7 @@
+const { DatabaseSync } = require("node:sqlite");
+const path = require("node:path");
 
-const { DatabaseSync } = require('node:sqlite');
-const path = require('node:path');
-
-const caminhoBanco = path.join(__dirname, 'soulgeek.db');
+const caminhoBanco = path.join(__dirname, "soulgeek.db");
 const db = new DatabaseSync(caminhoBanco);
 
 db.exec(`
@@ -59,9 +58,15 @@ db.exec(`
     );
 `);
 
-console.log('Banco SQLite criado com sucesso!');
-console.log('Tabelas:', db.prepare(
-    "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'"
-).all().map(tabela => tabela.name));
+console.log("Banco SQLite criado com sucesso!");
+console.log(
+  "Tabelas:",
+  db
+    .prepare(
+      "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'",
+    )
+    .all()
+    .map((tabela) => tabela.name),
+);
 
 db.close();

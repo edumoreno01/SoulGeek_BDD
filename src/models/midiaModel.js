@@ -4,8 +4,8 @@ const getMidiaExterna = (origem_api, tipo, id_externo) => {
    return db.prepare('SELECT id_midia AS id, id_externo, tipo, origem_api, titulo FROM midias WHERE origem_api = ? AND tipo = ? AND id_externo = ?').get(origem_api, tipo, String(id_externo));
 };
 
-const getMidiaLocalTituloAno = (titulo, ano) => {
-   return db.prepare('SELECT id_midia AS id FROM midias WHERE origem_api = ? AND titulo = ? COLLATE NOCASE AND ano IS ?').get('local', titulo, ano);
+const getMidiaLocalTituloAno = (titulo, ano, tipo) => {
+   return db.prepare('SELECT id_midia AS id FROM midias WHERE origem_api = ? AND titulo = ? COLLATE NOCASE AND ano IS ? AND tipo = ?').get('local', titulo, ano, tipo);
 }
 
 const createMidiaExterna = (dados) => {

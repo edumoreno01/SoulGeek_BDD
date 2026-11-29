@@ -39,7 +39,7 @@ const createMidia = (req, res) => {
     if(req.body.titulo == null || req.body.titulo == ""){
         return res.status(400).json({ erro: 'Digite um titulo' });
     }
-    const repitida = midiaModel.getMidiaLocalTituloAno(req.body.titulo, ano);
+    const repitida = midiaModel.getMidiaLocalTituloAno(req.body.titulo, ano, req.body.tipo);
       if(repitida){
          return res.status(400).json({ erro: 'Mídia já cadastrada' });
       }
@@ -85,7 +85,7 @@ const atualizarMidia = (req, res) => {
    if(req.body.tipo !== "filme" && req.body.tipo !== "serie"){
         return res.status(400).json({ erro: 'Digite um tipo válido' });
     }
-    const repitida = midiaModel.getMidiaLocalTituloAno(req.body.titulo, req.body.ano || null);
+    const repitida = midiaModel.getMidiaLocalTituloAno(req.body.titulo, req.body.ano || null, req.body.tipo);
     if(repitida && repitida.id !== midiaexistente.id){
         return res.status(400).json({ erro: 'Mídia já cadastrada' });
     }

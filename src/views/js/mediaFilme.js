@@ -1,3 +1,5 @@
+const idLocal = new URLSearchParams(location.search).get("id");
+let midiaLocal = null;
 const FilmeSelecionado = localStorage.getItem("FilmeSelecionado");
 let filmeAtual;
 let curtidaAtual = null;
@@ -50,6 +52,35 @@ async function buscarFilme() {
   carregarAvaliacoesPublicas();
 }
 
+async function buscarLocal() {
+  const resposta = await fetch("/api/midias/" + idLocal);
+  if (!resposta.ok) {
+    document.getElementById("titulo").innerText = "Filme não encontrado";
+    return;
+  }
+  midiaLocal = await resposta.json();
+
+  document.getElementById("titulo").innerText = midiaLocal.titulo;
+  if (midiaLocal.poster) {
+    document.getElementById("imagem").src = midiaLocal.poster;
+  } else {
+    document.getElementById("imagem").src =
+      "https://via.placeholder.com/210x295?text=Sem+Imagem";
+  }
+  if (midiaLocal.sinopse) {
+    document.getElementById("descricao").innerText = midiaLocal.sinopse;
+  } else {
+    document.getElementById("descricao").innerText =
+      "Sem descrição disponível.";
+  }
+  document.getElementById("generos").innerText = midiaLocal.genero || "";
+
+  atualizarBotaoLike();
+  atualizarBotaoWatchlist();
+  atualizarAvaliacao();
+  carregarAvaliacoesPublicas();
+}
+
 async function atualizarBotaoLike() {
   const resposta = await fetch("/api/curtidos");
 
@@ -61,7 +92,14 @@ async function atualizarBotaoLike() {
   const lista = await resposta.json();
   curtidaAtual = null;
   for (let i = 0; i < lista.length; i++) {
-    if (lista[i].tipo === "filme" && lista[i].id_externo === String(filmeAtual.imdbID)) {
+    if (midiaLocal) {
+      if (lista[i].id === midiaLocal.id) {
+        curtidaAtual = lista[i];
+      }
+    } else if (
+      lista[i].tipo === "filme" &&
+      lista[i].id_externo === String(filmeAtual.imdbID)
+    ) {
       curtidaAtual = lista[i];
     }
   }
@@ -88,7 +126,14 @@ async function atualizarBotaoWatchlist() {
   const lista = await resposta.json();
   watchlistAtual = null;
   for (let i = 0; i < lista.length; i++) {
-    if (lista[i].tipo === "filme" && lista[i].id_externo === String(filmeAtual.imdbID)) {
+    if (midiaLocal) {
+      if (lista[i].id === midiaLocal.id) {
+        watchlistAtual = lista[i];
+      }
+    } else if (
+      lista[i].tipo === "filme" &&
+      lista[i].id_externo === String(filmeAtual.imdbID)
+    ) {
       watchlistAtual = lista[i];
     }
   }
@@ -112,19 +157,25 @@ btnLike.addEventListener("click", async () => {
       method: "DELETE",
     });
   } else {
-    let poster = null;
-    if (filmeAtual.Poster != "N/A") {
-      poster = filmeAtual.Poster;
-    }
-    resposta = await fetch("/api/curtidos", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+    let corpo;
+    if (midiaLocal) {
+      corpo = { id_midia: midiaLocal.id };
+    } else {
+      let poster = null;
+      if (filmeAtual.Poster != "N/A") {
+        poster = filmeAtual.Poster;
+      }
+      corpo = {
         tipo: "filme",
         id_externo: filmeAtual.imdbID,
         titulo: filmeAtual.Title,
         poster: poster,
-      }),
+      };
+    }
+    resposta = await fetch("/api/curtidos", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(corpo),
     });
   }
 
@@ -144,19 +195,25 @@ btnWatchlist.addEventListener("click", async () => {
       method: "DELETE",
     });
   } else {
-    let poster = null;
-    if (filmeAtual.Poster != "N/A") {
-      poster = filmeAtual.Poster;
-    }
-    resposta = await fetch("/api/watchlist", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+    let corpo;
+    if (midiaLocal) {
+      corpo = { id_midia: midiaLocal.id };
+    } else {
+      let poster = null;
+      if (filmeAtual.Poster != "N/A") {
+        poster = filmeAtual.Poster;
+      }
+      corpo = {
         tipo: "filme",
         id_externo: filmeAtual.imdbID,
         titulo: filmeAtual.Title,
         poster: poster,
-      }),
+      };
+    }
+    resposta = await fetch("/api/watchlist", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(corpo),
     });
   }
 
@@ -184,14 +241,17 @@ async function atualizarAvaliacao() {
   avaliacaoAtual = null;
 
   for (let i = 0; i < lista.length; i++) {
-    if (
+    if (midiaLocal) {
+      if (lista[i].id === midiaLocal.id) {
+        avaliacaoAtual = lista[i];
+      }
+    } else if (
       lista[i].tipo === "filme" &&
       lista[i].origem_api === "omdb" &&
       lista[i].id_externo === String(filmeAtual.imdbID)
     ) {
       avaliacaoAtual = lista[i];
     }
-  }
 
   if (avaliacaoAtual) {
     notaUsuario.value = avaliacaoAtual.nota;
@@ -207,6 +267,7 @@ async function atualizarAvaliacao() {
     btnExcluirAvaliacao.hidden = true;
   }
 }
+};
 
 btnSalvarNota.addEventListener("click", async () => {
   const nota = Number(notaUsuario.value);
@@ -229,23 +290,27 @@ btnSalvarNota.addEventListener("click", async () => {
       }),
     });
   } else {
-    let poster = null;
-
-    if (filmeAtual.Poster != "N/A") {
-      poster = filmeAtual.Poster;
-    }
-
-    resposta = await fetch("/api/avaliacoes", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+    let corpo;
+    if (midiaLocal) {
+      corpo = { id_midia: midiaLocal.id, nota: nota, review: review };
+    } else {
+      let poster = null;
+      if (filmeAtual.Poster != "N/A") {
+        poster = filmeAtual.Poster;
+      }
+      corpo = {
         tipo: "filme",
         id_externo: filmeAtual.imdbID,
         titulo: filmeAtual.Title,
         poster: poster,
         nota: nota,
         review: review,
-      }),
+      };
+    }
+    resposta = await fetch("/api/avaliacoes", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(corpo),
     });
   }
 
@@ -281,9 +346,12 @@ btnExcluirAvaliacao.addEventListener("click", async () => {
 });
 
 async function carregarAvaliacoesPublicas() {
-  const resposta = await fetch(
-    `/api/avaliacoes/externa/filme/${filmeAtual.imdbID}`
-  );
+  let resposta;
+  if (midiaLocal) {
+    resposta = await fetch(`/api/avaliacoes/midia/${midiaLocal.id}`);
+  } else {
+    resposta = await fetch(`/api/avaliacoes/externa/filme/${filmeAtual.imdbID}`);
+  }
 
   if (!resposta.ok) {
     return;
@@ -346,4 +414,7 @@ async function carregarAvaliacoesPublicas() {
   }
 }
 
-buscarFilme();
+if (idLocal) {
+  buscarLocal();
+} else {
+  buscarFilme();}

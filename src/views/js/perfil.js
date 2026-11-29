@@ -25,6 +25,7 @@ document.getElementById("editarEmail").value = usuario.email;
 
   carregarCurtidos();
   carregarWatchlist();
+  carregarAvaliados();
 }
 
 function criarCartao(midia) {
@@ -241,5 +242,26 @@ btnCadastrarMidia.addEventListener("click", async () => {
     alert(dados.erro);
   }
 });
+
+async function carregarAvaliados() {
+  const resposta = await fetch("api/avaliacoes");
+  const lista = await resposta.json();
+
+  const section = document.getElementById("listaAvaliados");
+
+  let soma = 0;
+  let media = 1;
+  for (let i = 0; i < lista.length; i++) {
+    section.appendChild(criarCartao(lista[i]));
+    soma = soma + lista[i].nota;
+  }
+
+  if (lista.length === 0) {
+    document.getElementById("qtdNotas").textContent = media;
+  } else {
+     media = soma / lista.length;
+    document.getElementById("qtdNotas").textContent = media
+  }
+}
 
 carregarPerfil();

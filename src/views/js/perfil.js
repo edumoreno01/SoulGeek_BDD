@@ -1,6 +1,7 @@
 const perfilDeslogado = document.getElementById("perfilDeslogado");
 const perfilLogado = document.getElementById("perfilLogado");
 let idUsuario;
+let idEditando = null
 async function carregarPerfil() {
   const respostaSessao = await fetch("/usuarios/sessao");
   if (!respostaSessao.ok) {
@@ -186,7 +187,7 @@ async function carregarMidiasLocais() {
     texto.textContent = midia.titulo + " (" + midia.tipo + ", " + ano + ")";
 
     const botao = document.createElement("button");
-    botao.className = "btn btn-sm btn-danger";
+    botao.className = "btn";
     botao.textContent = "Excluir";
     botao.addEventListener("click", async () => {
       if (!confirm("Excluir " + midia.titulo + "?")) {
@@ -194,15 +195,33 @@ async function carregarMidiasLocais() {
       }
       const resp = await fetch("/api/midias/" + midia.id, { method: "DELETE" });
       if (resp.ok) {
+        if (idEditando === midia.id) {
+          sairDaEdicao();
+        }
         carregarMidiasLocais();
       } else {
         const dados = await resp.json();
         alert(dados.erro);
       }
     });
+    const botaoEditar = document.createElement("button");
+    botaoEditar.className = "btn";
+    botaoEditar.textContent = "Editar";
+    botaoEditar.addEventListener("click", () => {
+      idEditando = midia.id;
+      document.getElementById("adminTitulo").value = midia.titulo;
+      document.getElementById("adminTipo").value = midia.tipo;
+      document.getElementById("adminAno").value = midia.ano || "";
+      document.getElementById("adminGenero").value = midia.genero || "";
+      document.getElementById("adminPoster").value = midia.poster || "";
+      document.getElementById("adminSinopse").value = midia.sinopse || "";
+      btnCadastrarMidia.textContent = "Salvar alterações";
+      document.getElementById("btnCancelarEdicao").style.display = "inline-block";
+    });
 
     linha.appendChild(texto);
     linha.appendChild(botao);
+    linha.appendChild(botaoEditar);
     div.appendChild(linha);
   }
 }
@@ -221,29 +240,37 @@ btnCadastrarMidia.addEventListener("click", async () => {
     alert("Digite o título");
     return;
   }
-
-  const resposta = await fetch("/api/midias", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ titulo, tipo, ano, genero, poster, sinopse }),
-  });
+  let resposta;
+  let mensagem;
+  if (idEditando === null) {
+    mensagem = "Mídia cadastrada!";
+    resposta = await fetch("/api/midias", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ titulo, tipo, ano, genero, poster, sinopse }),
+    });
+  } else {
+    mensagem = "Mídia atualizada!";
+    resposta = await fetch("/api/midias/" + idEditando, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ titulo, tipo, ano, genero, poster, sinopse }),
+    });
+  }
 
   const dados = await resposta.json();
   if (resposta.ok) {
-    alert("Mídia cadastrada!");
-    document.getElementById("adminTitulo").value = "";
-    document.getElementById("adminAno").value = "";
-    document.getElementById("adminGenero").value = "";
-    document.getElementById("adminPoster").value = "";
-    document.getElementById("adminSinopse").value = "";
+    alert(mensagem);
+    sairDaEdicao();
     carregarMidiasLocais();
   } else {
     alert(dados.erro);
   }
 });
+document.getElementById("btnCancelarEdicao").addEventListener("click", sairDaEdicao);
 
 async function carregarAvaliados() {
-  const resposta = await fetch("api/avaliacoes");
+  const resposta = await fetch("/api/avaliacoes");
   const lista = await resposta.json();
 
   const section = document.getElementById("listaAvaliados");
@@ -259,8 +286,20 @@ async function carregarAvaliados() {
     document.getElementById("qtdNotas").textContent = 0;
   } else {
     media = soma / lista.length;
-    document.getElementById("qtdNotas").textContent = media;
+    document.getElementById("qtdNotas").textContent = media.toFixed(1);
   }
+}
+
+function sairDaEdicao() {
+  idEditando = null;
+  btnCadastrarMidia.textContent = "Cadastrar";
+  document.getElementById("btnCancelarEdicao").style.display = "none";
+  document.getElementById("adminTitulo").value = "";
+  document.getElementById("adminAno").value = "";
+  document.getElementById("adminGenero").value = "";
+  document.getElementById("adminPoster").value = "";
+  document.getElementById("adminSinopse").value = "";
+  
 }
 
 carregarPerfil();

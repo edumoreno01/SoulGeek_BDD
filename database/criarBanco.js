@@ -1,11 +1,10 @@
 const { DatabaseSync } = require("node:sqlite");
-const path = require("node:path");
+const path = require("path");
 
 const caminhoBanco = path.join(__dirname, "soulgeek.db");
 const db = new DatabaseSync(caminhoBanco);
 
 db.exec(`
-    PRAGMA foreign_keys = ON;
 
     CREATE TABLE IF NOT EXISTS usuarios (
         id_usuario INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -44,7 +43,7 @@ db.exec(`
         id_midia INTEGER NOT NULL,
         PRIMARY KEY (id_usuario, id_midia),
         FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario) ON DELETE CASCADE,
-        FOREIGN KEY (id_midia) REFERENCES midias(id_midia)ON DELETE CASCADE
+        FOREIGN KEY (id_midia) REFERENCES midias(id_midia) ON DELETE CASCADE
     );
 
     CREATE TABLE IF NOT EXISTS avaliacoes (
@@ -54,7 +53,7 @@ db.exec(`
         review TEXT,
         PRIMARY KEY (id_usuario, id_midia),
         FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario) ON DELETE CASCADE,
-        FOREIGN KEY (id_midia) REFERENCES midias(id_midia)ON DELETE CASCADE
+        FOREIGN KEY (id_midia) REFERENCES midias(id_midia) ON DELETE CASCADE
     );
 `);
 

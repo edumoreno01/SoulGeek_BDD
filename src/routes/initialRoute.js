@@ -10,31 +10,31 @@ router.get('/', initialController.paginaInicial);
 
 // Outras Paginas
 router.get('/filmes', (req, res) => {
-    res.render('filme', { paginaAtual: 'filmes' });
+    res.render('filme');
 });
 
 router.get('/series', (req, res) => {
-    res.render('serie', { paginaAtual: 'series' });
+    res.render('serie');
 });
 
 router.get('/perfil', (req, res) => {
-    res.render('perfil', { paginaAtual: 'perfil' });
+    res.render('perfil');
 });
 
 router.get('/atores', (req, res) => {
-    res.render('ator', { paginaAtual: 'atores' });
+    res.render('ator');
 });
 
 router.get('/sobre', (req, res) => {
-    res.render('sobre', { paginaAtual: 'sobre' });
+    res.render('sobre');
 });
 
 router.get('/midias', (req, res) => {
-    res.render('media', { paginaAtual: 'midias' });
+    res.render('media');
 });
 
 router.get('/detalhes-filme', (req, res) => {
-    res.render('mediaFilme', { paginaAtual: 'detalhes-filme' });
+    res.render('mediaFilme');
 });
 
 module.exports = router;

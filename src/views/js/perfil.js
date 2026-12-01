@@ -1,7 +1,8 @@
 const perfilDeslogado = document.getElementById("perfilDeslogado");
 const perfilLogado = document.getElementById("perfilLogado");
 let idUsuario;
-let idEditando = null
+let idEditando = null;
+
 async function carregarPerfil() {
   const respostaSessao = await fetch("/usuarios/sessao");
   if (!respostaSessao.ok) {
@@ -27,75 +28,6 @@ async function carregarPerfil() {
   carregarCurtidos();
   carregarWatchlist();
   carregarAvaliados();
-}
-
-function criarCartao(midia) {
-  let imagemSrc = midia.poster;
-  if (!imagemSrc) {
-    imagemSrc = "https://via.placeholder.com/210x295?text=Sem+Imagem";
-  }
-
-  let link = "/midias";
-  if (midia.tipo === "filme") {
-    link = "/detalhes-filme";
-  }
-
-  const cartao = document.createElement("div");
-  cartao.className = "col-6 col-md-4 col-lg-2";
-
-  const a = document.createElement("a");
-  if (midia.origem_api === "local") {
-    link = link + "?id=" + midia.id;
-  }
-  a.href = link;
-  a.className = "media-card";
-  a.addEventListener("click", () => {
-    if (midia.tipo === "filme") {
-      localStorage.setItem("FilmeSelecionado", midia.id_externo);
-    } else {
-      localStorage.setItem("serieSelecionada", midia.id_externo);
-    }
-  });
-
-  const imagem = document.createElement("img");
-  imagem.className = "img-fluid";
-  imagem.src = imagemSrc;
-
-  const titulo = document.createElement("div");
-  titulo.className = "media-title";
-  titulo.textContent = midia.titulo;
-  if (!midia.poster) {
-    titulo.style.opacity = "1";
-  }
-
-  a.appendChild(imagem);
-  a.appendChild(titulo);
-  cartao.appendChild(a);
-  return cartao;
-}
-
-async function carregarCurtidos() {
-  const resposta = await fetch("/api/curtidos");
-  const lista = await resposta.json();
-
-  document.getElementById("qtdCurtidos").textContent = lista.length;
-
-  const section = document.getElementById("listaCurtidos");
-  for (let i = 0; i < lista.length; i++) {
-    section.appendChild(criarCartao(lista[i]));
-  }
-}
-
-async function carregarWatchlist() {
-  const resposta = await fetch("/api/watchlist");
-  const lista = await resposta.json();
-
-  document.getElementById("qtdWatchlist").textContent = lista.length;
-
-  const section = document.getElementById("listaWatchlist");
-  for (let i = 0; i < lista.length; i++) {
-    section.appendChild(criarCartao(lista[i]));
-  }
 }
 
 const btnSalvarEdicao = document.getElementById("btnSalvarEdicao");
@@ -267,28 +199,8 @@ btnCadastrarMidia.addEventListener("click", async () => {
     alert(dados.erro);
   }
 });
+
 document.getElementById("btnCancelarEdicao").addEventListener("click", sairDaEdicao);
-
-async function carregarAvaliados() {
-  const resposta = await fetch("/api/avaliacoes");
-  const lista = await resposta.json();
-
-  const section = document.getElementById("listaAvaliados");
-
-  let soma = 0;
-  let media = 0;
-  for (let i = 0; i < lista.length; i++) {
-    section.appendChild(criarCartao(lista[i]));
-    soma = soma + lista[i].nota;
-  }
-
-  if (lista.length === 0) {
-    document.getElementById("qtdNotas").textContent = 0;
-  } else {
-    media = soma / lista.length;
-    document.getElementById("qtdNotas").textContent = media.toFixed(1);
-  }
-}
 
 function sairDaEdicao() {
   idEditando = null;
@@ -299,7 +211,94 @@ function sairDaEdicao() {
   document.getElementById("adminGenero").value = "";
   document.getElementById("adminPoster").value = "";
   document.getElementById("adminSinopse").value = "";
-  
+}
+
+function criarCartao(midia) {
+  let imagemSrc = midia.poster;
+  if (!imagemSrc) {
+    imagemSrc = "https://via.placeholder.com/210x295?text=Sem+Imagem";
+  }
+
+  let link = "/midias";
+  if (midia.tipo === "filme") {
+    link = "/detalhes-filme";
+  }
+
+  const cartao = document.createElement("div");
+  cartao.className = "col-6 col-md-4 col-lg-2";
+
+  const a = document.createElement("a");
+  if (midia.origem_api === "local") {
+    link = link + "?id=" + midia.id;
+  }
+  a.href = link;
+  a.className = "media-card";
+  a.addEventListener("click", () => {
+    if (midia.tipo === "filme") {
+      localStorage.setItem("FilmeSelecionado", midia.id_externo);
+    } else {
+      localStorage.setItem("serieSelecionada", midia.id_externo);
+    }
+  });
+  const imagem = document.createElement("img");
+  imagem.className = "img-fluid";
+  imagem.src = imagemSrc;
+
+  const titulo = document.createElement("div");
+  titulo.className = "media-title";
+  titulo.textContent = midia.titulo;
+  if (!midia.poster) {
+    titulo.style.opacity = "1";
+  }
+
+  a.appendChild(imagem);
+  a.appendChild(titulo);
+  cartao.appendChild(a);
+  return cartao;
+}
+
+async function carregarCurtidos() {
+  const resposta = await fetch("/api/curtidos");
+  const lista = await resposta.json();
+
+  document.getElementById("qtdCurtidos").textContent = lista.length;
+
+  const section = document.getElementById("listaCurtidos");
+  for (let i = 0; i < lista.length; i++) {
+    section.appendChild(criarCartao(lista[i]));
+  }
+}
+
+async function carregarWatchlist() {
+  const resposta = await fetch("/api/watchlist");
+  const lista = await resposta.json();
+
+  document.getElementById("qtdWatchlist").textContent = lista.length;
+
+  const section = document.getElementById("listaWatchlist");
+  for (let i = 0; i < lista.length; i++) {
+    section.appendChild(criarCartao(lista[i]));
+  }
+}
+
+async function carregarAvaliados() {
+  const resposta = await fetch("/api/avaliacoes");
+  const lista = await resposta.json();
+
+  const section = document.getElementById("listaAvaliados");
+
+  let soma = 0;
+  for (let i = 0; i < lista.length; i++) {
+    section.appendChild(criarCartao(lista[i]));
+    soma = soma + lista[i].nota;
+  }
+
+  if (lista.length === 0) {
+    document.getElementById("qtdNotas").textContent = 0;
+  } else {
+    const media = soma / lista.length;
+    document.getElementById("qtdNotas").textContent = media.toFixed(1);
+  }
 }
 
 carregarPerfil();

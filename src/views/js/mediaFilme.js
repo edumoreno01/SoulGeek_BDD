@@ -14,14 +14,6 @@ const estrelasNota = document.getElementById("estrelasNota");
 const btnSalvarNota = document.getElementById("btnSalvarNota");
 const btnExcluirAvaliacao = document.getElementById("btnExcluirAvaliacao");
 
-function atualizarEstrelas(nota) {
-  estrelasNota.textContent = "★".repeat(nota) + "☆".repeat(5 - nota);
-}
-
-notaUsuario.addEventListener("change", () => {
-  atualizarEstrelas(Number(notaUsuario.value));
-});
-
 async function buscarFilme() {
   const resposta = await fetch(
     `https://www.omdbapi.com/?i=${FilmeSelecionado}&apikey=8e5cb150`,
@@ -115,40 +107,6 @@ async function atualizarBotaoLike() {
   }
 }
 
-async function atualizarBotaoWatchlist() {
-  const resposta = await fetch("/api/watchlist");
-
-  if (resposta.status === 401) {
-    document.getElementById("interacoesUsuario").style.display = "none";
-    return;
-  }
-
-  const lista = await resposta.json();
-  watchlistAtual = null;
-  for (let i = 0; i < lista.length; i++) {
-    if (midiaLocal) {
-      if (lista[i].id === midiaLocal.id) {
-        watchlistAtual = lista[i];
-      }
-    } else if (
-      lista[i].tipo === "filme" &&
-      lista[i].id_externo === String(filmeAtual.imdbID)
-    ) {
-      watchlistAtual = lista[i];
-    }
-  }
-
-  if (watchlistAtual) {
-    btnWatchlist.classList.remove("btn-warning");
-    btnWatchlist.classList.add("btn-success");
-    btnWatchlist.innerHTML = '<i class="bi bi-bookmark-fill"></i> Na Watchlist';
-  } else {
-    btnWatchlist.classList.remove("btn-success");
-    btnWatchlist.classList.add("btn-warning");
-    btnWatchlist.innerHTML = '<i class="bi bi-bookmark-fill"></i> Watchlist';
-  }
-}
-
 btnLike.addEventListener("click", async () => {
   let resposta;
 
@@ -186,6 +144,40 @@ btnLike.addEventListener("click", async () => {
     alert(dados.erro);
   }
 });
+
+async function atualizarBotaoWatchlist() {
+  const resposta = await fetch("/api/watchlist");
+
+  if (resposta.status === 401) {
+    document.getElementById("interacoesUsuario").style.display = "none";
+    return;
+  }
+
+  const lista = await resposta.json();
+  watchlistAtual = null;
+  for (let i = 0; i < lista.length; i++) {
+    if (midiaLocal) {
+      if (lista[i].id === midiaLocal.id) {
+        watchlistAtual = lista[i];
+      }
+    } else if (
+      lista[i].tipo === "filme" &&
+      lista[i].id_externo === String(filmeAtual.imdbID)
+    ) {
+      watchlistAtual = lista[i];
+    }
+  }
+
+  if (watchlistAtual) {
+    btnWatchlist.classList.remove("btn-warning");
+    btnWatchlist.classList.add("btn-success");
+    btnWatchlist.innerHTML = '<i class="bi bi-bookmark-fill"></i> Na Watchlist';
+  } else {
+    btnWatchlist.classList.remove("btn-success");
+    btnWatchlist.classList.add("btn-warning");
+    btnWatchlist.innerHTML = '<i class="bi bi-bookmark-fill"></i> Watchlist';
+  }
+}
 
 btnWatchlist.addEventListener("click", async () => {
   let resposta;
@@ -225,6 +217,14 @@ btnWatchlist.addEventListener("click", async () => {
   }
 });
 
+function atualizarEstrelas(nota) {
+  estrelasNota.textContent = "★".repeat(nota) + "☆".repeat(5 - nota);
+}
+
+notaUsuario.addEventListener("change", () => {
+  atualizarEstrelas(parseInt(notaUsuario.value));
+});
+
 async function atualizarAvaliacao() {
   const resposta = await fetch("/api/avaliacoes");
 
@@ -252,6 +252,7 @@ async function atualizarAvaliacao() {
     ) {
       avaliacaoAtual = lista[i];
     }
+  }
 
   if (avaliacaoAtual) {
     notaUsuario.value = avaliacaoAtual.nota;
@@ -267,14 +268,17 @@ async function atualizarAvaliacao() {
     btnExcluirAvaliacao.hidden = true;
   }
 }
-};
 
 btnSalvarNota.addEventListener("click", async () => {
-  const nota = Number(notaUsuario.value);
+  const nota = parseInt(notaUsuario.value);
   const review = reviewUsuario.value.trim();
 
-  if (!Number.isInteger(nota) || nota < 1 || nota > 5) {
+  if (isNaN(nota) || nota < 1 || nota > 5) {
     alert("Selecione uma nota de 1 a 5.");
+    return;
+  }
+  if (!review) {
+    alert("Escreva um comentário.");
     return;
   }
 
@@ -363,8 +367,11 @@ async function carregarAvaliacoesPublicas() {
 
   section.innerHTML = "";
 
-  document.getElementById("qtdAvaliacoes").textContent =
-    quantidade + (quantidade === 1 ? " avaliação" : " avaliações");
+  let texto = " avaliações";
+  if (quantidade === 1) {
+    texto = " avaliação";
+  }
+  document.getElementById("qtdAvaliacoes").textContent = quantidade + texto;
 
   if (quantidade === 0) {
     document.getElementById("mediaAvaliacoes").textContent = "Sem avaliações";
@@ -417,4 +424,5 @@ async function carregarAvaliacoesPublicas() {
 if (idLocal) {
   buscarLocal();
 } else {
-  buscarFilme();}
+  buscarFilme();
+}

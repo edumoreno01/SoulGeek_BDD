@@ -22,7 +22,7 @@ const getUsuarioId = (id) => {
     )
     .get(id);
 };
-
+//*verificações*//
 const getUsuarioEmail = (email) => {
   return db
     .prepare(

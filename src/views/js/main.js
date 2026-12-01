@@ -3,9 +3,7 @@ btnCadastro.addEventListener("click", async () => {
   const nome = document.getElementById("cadastroNome").value;
   const email = document.getElementById("cadastroEmail").value.toLowerCase();;
   const senha = document.getElementById("cadastroSenha").value;
-  const confirmacaoSenha = document.getElementById(
-    "cadastroConfirmacaoSenha",
-  ).value;
+  const confirmacaoSenha = document.getElementById("cadastroConfirmacaoSenha",).value;
 
   if (!nome || !email || !senha || !confirmacaoSenha) {
     alert("Preencha todos os campos");

@@ -1,7 +1,6 @@
 const curtidosModel = require("../models/curtidosModel");
 const midiaModel = require("../models/midiaModel");
 
-// POST /curtidos - Curtir uma mídia
 const curtir = (req, res) => {
   const idUsuario = req.session.usuario.id;
   let idMidia;

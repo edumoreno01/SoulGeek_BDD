@@ -14,16 +14,16 @@ const adicionar = (req, res) => {
       idMidia = midia.id;
    } else {
       // mídia que vem de API: precisa dos dados para achar ou criar
-      if (req.body.tipo == null || req.body.tipo == "") {
+      if (!req.body.tipo) {
          return res.status(400).json({ erro: 'Tipo não informado' });
       }
       if (req.body.tipo !== "filme" && req.body.tipo !== "serie") {
          return res.status(400).json({ erro: 'Tipo válido não informado' });
       }
-      if (req.body.id_externo == null || req.body.id_externo == "") {
+      if (!req.body.id_externo) {
          return res.status(400).json({ erro: 'id da mídia não informado' });
       }
-      if (req.body.titulo == null || req.body.titulo == "") {
+      if (!req.body.titulo) {
          return res.status(400).json({ erro: 'Título não informado' });
       }
       let poster = req.body.poster;
@@ -54,7 +54,7 @@ const listar = (req, res) => {
    const idUsuario = req.session.usuario.id;
    const watchlist = watchlistModel.getWatchlistUsuario(idUsuario);
    res.status(200).json(watchlist); 
-}
+};
 
 const remover = (req, res) => {
    const idUsuario = req.session.usuario.id;
